@@ -27,8 +27,7 @@ final readonly class ModuleManifest
         public array $routes = [],
         public ?string $migrationsPath = null,
         public array $extra = [],
-    ) {
-    }
+    ) {}
 
     /**
      * @param  array<string, mixed>  $data
@@ -80,7 +79,6 @@ final readonly class ModuleManifest
     }
 
     /**
-     * @param  mixed  $value
      * @return array<int, string>
      */
     private static function stringList(mixed $value): array
@@ -93,7 +91,6 @@ final readonly class ModuleManifest
     }
 
     /**
-     * @param  mixed  $value
      * @return array<string, string>
      */
     private static function stringMap(mixed $value): array

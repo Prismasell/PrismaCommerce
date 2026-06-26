@@ -1,7 +1,11 @@
 <?php
 
+use App\Prisma\Modules\Providers\ModuleRegistryServiceProvider;
+use App\Providers\AppServiceProvider;
+use App\Providers\Filament\AdminPanelProvider;
+
 return [
-    App\Providers\AppServiceProvider::class,
-    App\Providers\Filament\AdminPanelProvider::class,
-    App\Prisma\Modules\Providers\ModuleRegistryServiceProvider::class,
+    AppServiceProvider::class,
+    AdminPanelProvider::class,
+    ModuleRegistryServiceProvider::class,
 ];

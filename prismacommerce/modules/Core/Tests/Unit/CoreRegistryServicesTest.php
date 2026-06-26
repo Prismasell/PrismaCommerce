@@ -18,7 +18,7 @@ class CoreRegistryServicesTest extends TestCase
 {
     public function test_version_registry_tracks_component_versions(): void
     {
-        $registry = new VersionRegistry();
+        $registry = new VersionRegistry;
         $registry->register('api', '1.0.0');
 
         $this->assertSame('0.1.0', $registry->get('core'));
@@ -31,8 +31,9 @@ class CoreRegistryServicesTest extends TestCase
 
     public function test_health_check_registry_runs_registered_checks(): void
     {
-        $registry = new HealthCheckRegistry();
-        $registry->register(new class implements HealthCheckContract {
+        $registry = new HealthCheckRegistry;
+        $registry->register(new class implements HealthCheckContract
+        {
             public function name(): string
             {
                 return 'database';
@@ -52,8 +53,9 @@ class CoreRegistryServicesTest extends TestCase
 
     public function test_diagnostics_repository_runs_registered_probes(): void
     {
-        $repository = new DiagnosticsRepository();
-        $repository->register(new class implements DiagnosticsProbeContract {
+        $repository = new DiagnosticsRepository;
+        $repository->register(new class implements DiagnosticsProbeContract
+        {
             public function name(): string
             {
                 return 'runtime';
@@ -73,10 +75,10 @@ class CoreRegistryServicesTest extends TestCase
 
     public function test_event_and_hook_registries_record_registrations(): void
     {
-        $events = new EventRegistry();
+        $events = new EventRegistry;
         $events->listen('core.booted', 'ListenerClass');
 
-        $hooks = new HookRegistry();
+        $hooks = new HookRegistry;
         $hooks->add('core.dashboard', 'HighPriorityCallback', 10);
         $hooks->add('core.dashboard', 'LowPriorityCallback', 100);
 
@@ -86,7 +88,7 @@ class CoreRegistryServicesTest extends TestCase
 
     public function test_permission_registry_is_placeholder_only(): void
     {
-        $registry = new PermissionRegistry();
+        $registry = new PermissionRegistry;
         $registry->register('core.view-diagnostics', ['module' => 'core']);
 
         $this->assertTrue($registry->has('core.view-diagnostics'));

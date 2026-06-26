@@ -15,8 +15,9 @@ class AdminRegistriesTest extends TestCase
 {
     public function test_admin_panel_registry_tracks_registered_panels(): void
     {
-        $registry = new AdminPanelRegistry();
-        $registry->register(new class implements AdminPanelContract {
+        $registry = new AdminPanelRegistry;
+        $registry->register(new class implements AdminPanelContract
+        {
             public function id(): string
             {
                 return 'admin';
@@ -49,7 +50,7 @@ class AdminRegistriesTest extends TestCase
 
     public function test_navigation_registry_records_sorted_navigation_items(): void
     {
-        $registry = new NavigationRegistry();
+        $registry = new NavigationRegistry;
         $registry->register('settings', 'Settings', '/admin/settings', 'admin.settings.view', 50);
         $registry->register('dashboard', 'Dashboard', '/admin', 'admin.access', 10);
 
@@ -59,7 +60,7 @@ class AdminRegistriesTest extends TestCase
 
     public function test_dashboard_registry_records_permission_placeholders(): void
     {
-        $registry = new DashboardRegistry();
+        $registry = new DashboardRegistry;
         $registry->register('main', 'Main Dashboard', 'DashboardClass', 'admin.dashboard.view');
 
         $this->assertSame('admin.dashboard.view', $registry->get('main')['permission']);
@@ -67,9 +68,9 @@ class AdminRegistriesTest extends TestCase
 
     public function test_widget_page_and_resource_registries_store_class_references(): void
     {
-        $widgets = new WidgetRegistry();
-        $pages = new PageRegistry();
-        $resources = new ResourceRegistry();
+        $widgets = new WidgetRegistry;
+        $pages = new PageRegistry;
+        $resources = new ResourceRegistry;
 
         $widgets->register('stats', 'StatsWidget', 'admin.widgets.stats');
         $pages->register('system', 'SystemPage', 'admin.pages.system');

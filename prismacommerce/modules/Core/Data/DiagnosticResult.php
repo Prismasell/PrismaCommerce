@@ -11,6 +11,5 @@ final readonly class DiagnosticResult
         public string $name,
         public string $status,
         public array $details = [],
-    ) {
-    }
+    ) {}
 }

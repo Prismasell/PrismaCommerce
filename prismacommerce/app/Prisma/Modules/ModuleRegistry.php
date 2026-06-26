@@ -16,8 +16,7 @@ class ModuleRegistry implements ModuleRegistryContract
         private readonly Filesystem $files,
         private readonly CacheRepository $cache,
         private readonly ModuleManifestLoader $loader,
-    ) {
-    }
+    ) {}
 
     /**
      * @return Collection<int, ModuleManifest>

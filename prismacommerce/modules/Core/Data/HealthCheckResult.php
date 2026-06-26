@@ -11,8 +11,7 @@ final readonly class HealthCheckResult
         public string $status,
         public string $message,
         public array $context = [],
-    ) {
-    }
+    ) {}
 
     public static function ok(string $message = 'OK', array $context = []): self
     {

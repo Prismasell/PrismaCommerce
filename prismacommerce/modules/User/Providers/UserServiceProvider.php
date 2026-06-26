@@ -16,7 +16,7 @@ class UserServiceProvider extends ServiceProvider
         $this->mergeConfigFrom(__DIR__.'/../Config/tokens.php', 'prisma-user-tokens');
 
         $this->app->singleton(TokenAbilityRegistryContract::class, function ($app): TokenAbilityRegistry {
-            $registry = new TokenAbilityRegistry();
+            $registry = new TokenAbilityRegistry;
 
             foreach ((array) config('prisma-user-tokens.abilities', []) as $ability => $description) {
                 $registry->register($ability, $description);

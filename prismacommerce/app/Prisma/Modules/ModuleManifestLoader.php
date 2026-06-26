@@ -10,8 +10,7 @@ class ModuleManifestLoader
 {
     public function __construct(
         private readonly Filesystem $files,
-    ) {
-    }
+    ) {}
 
     /**
      * @param  array<int, string>  $allowedLayers

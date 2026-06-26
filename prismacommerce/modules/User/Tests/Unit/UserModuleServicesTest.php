@@ -20,7 +20,7 @@ class UserModuleServicesTest extends TestCase
 
     public function test_user_implements_mfa_ready_contract(): void
     {
-        $user = new User();
+        $user = new User;
 
         $this->assertInstanceOf(TwoFactorAuthenticationContract::class, $user);
         $this->assertFalse($user->hasTwoFactorEnabled());

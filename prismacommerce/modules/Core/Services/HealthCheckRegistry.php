@@ -4,7 +4,6 @@ namespace Modules\Core\Services;
 
 use Modules\Core\Contracts\HealthCheckContract;
 use Modules\Core\Contracts\HealthCheckRegistryContract;
-use Modules\Core\Data\HealthCheckResult;
 
 class HealthCheckRegistry implements HealthCheckRegistryContract
 {
