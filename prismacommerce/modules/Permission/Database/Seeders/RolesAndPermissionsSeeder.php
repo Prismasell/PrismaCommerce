@@ -2,6 +2,8 @@
 
 namespace Modules\Permission\Database\Seeders;
 
+use App\Prisma\Modules\Contracts\ModuleRegistryContract;
+use App\Prisma\Modules\Data\ModuleManifest;
 use Illuminate\Database\Seeder;
 use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Models\Role;
@@ -10,8 +12,9 @@ use Spatie\Permission\PermissionRegistrar;
 class RolesAndPermissionsSeeder extends Seeder
 {
     /**
-     * Idempotently seed the admin roles and permissions defined in
-     * config/prisma-permission. Safe to run repeatedly.
+     * Idempotently seed the admin roles and permissions. Permissions come from
+     * the central config plus every enabled module's manifest (module-owned
+     * permissions). Safe to run repeatedly.
      */
     public function run(): void
     {
@@ -19,8 +22,12 @@ class RolesAndPermissionsSeeder extends Seeder
 
         app(PermissionRegistrar::class)->forgetCachedPermissions();
 
+        $modulePermissions = app(ModuleRegistryContract::class)->all()
+            ->flatMap(fn (ModuleManifest $manifest): array => $manifest->permissions);
+
         $allPermissions = collect(config('prisma-permission.permissions', []))
             ->flatten()
+            ->merge($modulePermissions)
             ->unique()
             ->values();
 

@@ -51,12 +51,10 @@ return [
      */
     'roles' => [
         'Super Admin' => '*',
-        'Administrator' => [
-            'admin.access',
-            'users.view', 'users.create', 'users.edit', 'users.delete',
-            'roles.view', 'roles.create', 'roles.edit', 'roles.delete',
-            'permissions.view',
-        ],
+        // Administrator receives every registered permission (including those
+        // contributed by other modules' manifests), but unlike Super Admin it
+        // does not bypass Gate::before.
+        'Administrator' => '*',
         'Store Manager' => [
             'admin.access',
         ],

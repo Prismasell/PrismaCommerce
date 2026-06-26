@@ -16,8 +16,12 @@ class RolesAndPermissionsSeederTest extends TestCase
     {
         $this->seed(RolesAndPermissionsSeeder::class);
 
-        $this->assertSame(10, Permission::count());
-        $this->assertTrue(Permission::where('name', 'admin.access')->exists());
+        // At least the central-config permissions exist (modules may contribute
+        // more via their manifests).
+        $this->assertGreaterThanOrEqual(10, Permission::count());
+        foreach (['admin.access', 'users.view', 'roles.view', 'permissions.view'] as $permission) {
+            $this->assertTrue(Permission::where('name', $permission)->exists(), "Missing permission [{$permission}]");
+        }
 
         foreach (['Super Admin', 'Administrator', 'Store Manager', 'Content Manager', 'Support Agent'] as $role) {
             $this->assertTrue(Role::where('name', $role)->exists(), "Missing role [{$role}]");
@@ -45,9 +49,12 @@ class RolesAndPermissionsSeederTest extends TestCase
     public function test_seeder_is_idempotent(): void
     {
         $this->seed(RolesAndPermissionsSeeder::class);
+        $countAfterFirst = Permission::count();
+
         $this->seed(RolesAndPermissionsSeeder::class);
 
-        $this->assertSame(10, Permission::count());
+        // Re-running must not duplicate permissions or roles.
+        $this->assertSame($countAfterFirst, Permission::count());
         $this->assertSame(5, Role::count());
     }
 }

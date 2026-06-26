@@ -1,0 +1,21 @@
+{
+  "name": "Settings",
+  "slug": "settings",
+  "version": "0.1.0",
+  "layer": "core",
+  "enabled": true,
+  "description": "Database-backed, cached settings registry with typed validation, public exposure, and export readiness.",
+  "providers": [
+    "Modules\\Settings\\Providers\\SettingsServiceProvider"
+  ],
+  "dependencies": [
+    "core",
+    "permission"
+  ],
+  "permissions": [
+    "settings.view",
+    "settings.manage"
+  ],
+  "routes": {},
+  "migrations_path": null
+}
