@@ -1,0 +1,17 @@
+{
+  "name": "User",
+  "slug": "user",
+  "version": "0.1.0",
+  "layer": "core",
+  "enabled": true,
+  "description": "Admin user management: Spatie roles, Sanctum token scopes, MFA-ready contracts, and admin panel access gating.",
+  "providers": [
+    "Modules\\User\\Providers\\UserServiceProvider"
+  ],
+  "dependencies": [
+    "permission"
+  ],
+  "permissions": [],
+  "routes": {},
+  "migrations_path": null
+}

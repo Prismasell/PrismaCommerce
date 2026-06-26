@@ -32,6 +32,9 @@ class AdminPanelProvider extends PanelProvider
                 'primary' => Color::Amber,
             ])
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
+            // Prisma module-owned Filament resources (M1A-06+).
+            ->discoverResources(in: base_path('modules/Permission/Filament/Resources'), for: 'Modules\Permission\Filament\Resources')
+            ->discoverResources(in: base_path('modules/User/Filament/Resources'), for: 'Modules\User\Filament\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')
             ->pages([
                 Dashboard::class,
