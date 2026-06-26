@@ -25,3 +25,8 @@ _ide_helper.php
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# Local backup artifacts (not for version control)
+/safe-copy
+/safe-copy.zip
+/backup.zip
