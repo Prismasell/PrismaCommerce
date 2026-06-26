@@ -1,0 +1,8 @@
+{
+  "name": "Orphan",
+  "slug": "orphan",
+  "version": "1.0.0",
+  "layer": "core",
+  "enabled": true,
+  "dependencies": ["ghost"]
+}

@@ -5,6 +5,7 @@ namespace App\Prisma\Modules;
 use App\Prisma\Modules\Contracts\ModuleRegistryContract;
 use App\Prisma\Modules\Data\ModuleManifest;
 use App\Prisma\Modules\Exceptions\InvalidModuleManifestException;
+use App\Prisma\Modules\Exceptions\ModuleDependencyException;
 use Illuminate\Contracts\Cache\Repository as CacheRepository;
 use Illuminate\Filesystem\Filesystem;
 use Illuminate\Support\Collection;
@@ -30,7 +31,71 @@ class ModuleRegistry implements ModuleRegistryContract
             return $this->discover();
         }
 
-        return $this->cache->remember($cacheKey, $ttl, fn (): Collection => $this->discover());
+        // Read defensively rather than using remember(): a stale or corrupt
+        // cache payload can deserialize into an incomplete object, and since
+        // the registry is read during application boot a bad entry would
+        // otherwise brick every boot. Rebuild and overwrite when that happens.
+        $cached = $this->cache->get($cacheKey);
+
+        if ($cached instanceof Collection) {
+            return $cached;
+        }
+
+        $modules = $this->discover();
+        $this->cache->put($cacheKey, $modules, $ttl);
+
+        return $modules;
+    }
+
+    /**
+     * @return Collection<int, ModuleManifest>
+     */
+    public function ordered(): Collection
+    {
+        $modules = $this->all()->keyBy('slug');
+
+        /** @var array<string, ModuleManifest> $sorted */
+        $sorted = [];
+        /** @var array<string, true> $resolving */
+        $resolving = [];
+
+        $visit = function (string $slug, array $trail) use (&$visit, &$sorted, &$resolving, $modules): void {
+            if (array_key_exists($slug, $sorted)) {
+                return;
+            }
+
+            if (isset($resolving[$slug])) {
+                $cycleStart = array_search($slug, $trail, true);
+                $cycle = array_slice($trail, $cycleStart === false ? 0 : $cycleStart);
+                $cycle[] = $slug;
+
+                throw ModuleDependencyException::circularDependency($cycle);
+            }
+
+            $resolving[$slug] = true;
+
+            /** @var ModuleManifest $manifest */
+            $manifest = $modules->get($slug);
+
+            foreach ($manifest->dependencies as $dependency) {
+                if (! $modules->has($dependency)) {
+                    throw ModuleDependencyException::missingDependency($slug, $dependency);
+                }
+
+                $visit($dependency, [...$trail, $slug]);
+            }
+
+            unset($resolving[$slug]);
+            $sorted[$slug] = $manifest;
+        };
+
+        // $modules is already sorted by slug (see discover()), giving a
+        // deterministic order among modules at the same dependency depth.
+        foreach ($modules->keys() as $slug) {
+            $visit($slug, []);
+        }
+
+        return collect(array_values($sorted));
     }
 
     public function find(string $slug): ?ModuleManifest

@@ -1,0 +1,8 @@
+{
+  "name": "Alpha",
+  "slug": "alpha",
+  "version": "1.0.0",
+  "layer": "core",
+  "enabled": true,
+  "dependencies": []
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Gamma",
+  "slug": "gamma",
+  "version": "1.0.0",
+  "layer": "core",
+  "enabled": true,
+  "dependencies": ["alpha"]
+}

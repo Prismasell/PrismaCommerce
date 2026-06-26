@@ -1,0 +1,17 @@
+{
+  "name": "Admin",
+  "slug": "admin",
+  "version": "0.1.0",
+  "layer": "core",
+  "enabled": true,
+  "description": "Admin foundation contracts and registries for Filament-backed administration.",
+  "providers": [
+    "Modules\\Admin\\Providers\\AdminServiceProvider"
+  ],
+  "dependencies": [
+    "core"
+  ],
+  "permissions": [],
+  "routes": {},
+  "migrations_path": null
+}

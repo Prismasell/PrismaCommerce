@@ -12,6 +12,14 @@ interface ModuleRegistryContract
      */
     public function all(): Collection;
 
+    /**
+     * Enabled modules ordered so that every module appears after the
+     * dependencies it declares (dependency-first / topological order).
+     *
+     * @return Collection<int, ModuleManifest>
+     */
+    public function ordered(): Collection;
+
     public function find(string $slug): ?ModuleManifest;
 
     public function has(string $slug): bool;

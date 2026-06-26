@@ -1,0 +1,8 @@
+{
+  "name": "Loop B",
+  "slug": "loop-b",
+  "version": "1.0.0",
+  "layer": "core",
+  "enabled": true,
+  "dependencies": ["loop-a"]
+}
