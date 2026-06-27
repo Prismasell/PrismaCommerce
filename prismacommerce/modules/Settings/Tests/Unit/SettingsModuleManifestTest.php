@@ -17,7 +17,7 @@ class SettingsModuleManifestTest extends TestCase
         $this->assertSame('Settings', $manifest->name);
         $this->assertSame('settings', $manifest->slug);
         $this->assertSame('core', $manifest->layer);
-        $this->assertSame(['core', 'permission'], $manifest->dependencies);
+        $this->assertSame(['core', 'permission', 'api'], $manifest->dependencies);
         $this->assertContains('settings.manage', $manifest->permissions);
     }
 }

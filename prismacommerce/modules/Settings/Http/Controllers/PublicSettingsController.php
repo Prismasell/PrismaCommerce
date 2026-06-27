@@ -3,20 +3,17 @@
 namespace Modules\Settings\Http\Controllers;
 
 use Illuminate\Http\JsonResponse;
+use Modules\Api\Http\Responses\ApiResponse;
 use Modules\Settings\Contracts\SettingsRepositoryContract;
 
 /**
- * Public, unauthenticated read of settings flagged `public`. Deliberately
- * minimal — M1A-08 formalizes the API response envelope, versioning, and
- * rate limiting. Only public settings are ever exposed here.
+ * Public, unauthenticated read of settings flagged `public`. Uses the shared
+ * M1A-08 API response envelope. Only public settings are ever exposed here.
  */
 class PublicSettingsController
 {
     public function __invoke(SettingsRepositoryContract $settings): JsonResponse
     {
-        return response()->json([
-            'data' => $settings->public(),
-            'meta' => ['version' => 'v1'],
-        ]);
+        return ApiResponse::success($settings->public());
     }
 }

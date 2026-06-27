@@ -1,6 +1,7 @@
 {
     "preset": "laravel",
     "exclude": [
-        "safe-copy"
+        "safe-copy",
+        "bootstrap/cache"
     ]
 }

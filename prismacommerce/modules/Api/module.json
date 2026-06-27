@@ -1,0 +1,20 @@
+{
+  "name": "Api",
+  "slug": "api",
+  "version": "0.1.0",
+  "layer": "integration",
+  "enabled": true,
+  "description": "Versioned API foundation: response envelope, error contract, endpoint registry, auth, rate limiting, idempotency, and webhook contracts.",
+  "providers": [
+    "Modules\\Api\\Providers\\ApiServiceProvider"
+  ],
+  "dependencies": [
+    "core",
+    "permission"
+  ],
+  "permissions": [
+    "api.access"
+  ],
+  "routes": {},
+  "migrations_path": null
+}

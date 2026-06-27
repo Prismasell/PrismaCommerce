@@ -10,7 +10,8 @@
   ],
   "dependencies": [
     "core",
-    "permission"
+    "permission",
+    "api"
   ],
   "permissions": [
     "settings.view",
