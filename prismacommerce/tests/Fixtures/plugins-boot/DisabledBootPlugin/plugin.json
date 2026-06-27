@@ -1,0 +1,10 @@
+{
+  "name": "Disabled Boot Plugin",
+  "slug": "disabled-boot-plugin",
+  "version": "1.0.0",
+  "status": "disabled",
+  "trust_level": "community",
+  "capabilities": [],
+  "requires": { "prisma-commerce": ">=1.0.0" },
+  "providers": ["Modules\\Plugin\\Tests\\Fixtures\\GoodPluginProvider"]
+}

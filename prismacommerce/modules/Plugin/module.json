@@ -1,0 +1,19 @@
+{
+  "name": "Plugin",
+  "slug": "plugin",
+  "version": "0.1.0",
+  "layer": "extension",
+  "enabled": true,
+  "description": "Plugin foundation: discovery, manifest validation, trust and capability model, compatibility diagnostics, and isolated booting for third-party plugins.",
+  "providers": [
+    "Modules\\Plugin\\Providers\\PluginServiceProvider"
+  ],
+  "dependencies": [
+    "core"
+  ],
+  "permissions": [
+    "plugins.view"
+  ],
+  "routes": {},
+  "migrations_path": null
+}

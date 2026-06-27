@@ -1,0 +1,9 @@
+{
+  "name": "Incompatible Plugin",
+  "slug": "incompatible-plugin",
+  "version": "1.0.0",
+  "status": "active",
+  "trust_level": "community",
+  "capabilities": [],
+  "requires": { "prisma-commerce": ">=2.0.0" }
+}

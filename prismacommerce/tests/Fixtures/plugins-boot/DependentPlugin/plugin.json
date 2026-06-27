@@ -1,0 +1,11 @@
+{
+  "name": "Dependent Plugin",
+  "slug": "dependent-plugin",
+  "version": "1.0.0",
+  "status": "active",
+  "trust_level": "community",
+  "capabilities": [],
+  "requires": { "prisma-commerce": ">=1.0.0" },
+  "depends": ["missing-plugin"],
+  "providers": ["Modules\\Plugin\\Tests\\Fixtures\\GoodPluginProvider"]
+}

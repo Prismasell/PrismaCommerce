@@ -1,0 +1,10 @@
+{
+  "name": "Good Plugin",
+  "slug": "good-plugin",
+  "version": "1.0.0",
+  "status": "active",
+  "trust_level": "official",
+  "capabilities": ["hooks"],
+  "requires": { "prisma-commerce": ">=1.0.0" },
+  "providers": ["Modules\\Plugin\\Tests\\Fixtures\\GoodPluginProvider"]
+}

@@ -1,0 +1,10 @@
+{
+  "name": "Broken Plugin",
+  "slug": "broken-plugin",
+  "version": "1.0.0",
+  "status": "active",
+  "trust_level": "community",
+  "capabilities": [],
+  "requires": { "prisma-commerce": ">=1.0.0" },
+  "providers": ["Modules\\Plugin\\Tests\\Fixtures\\BrokenPluginProvider"]
+}
