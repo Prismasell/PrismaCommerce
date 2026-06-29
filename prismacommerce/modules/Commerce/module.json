@@ -1,0 +1,17 @@
+{
+  "name": "Commerce",
+  "slug": "commerce",
+  "version": "0.1.0",
+  "layer": "commerce",
+  "enabled": true,
+  "description": "Commerce kernel: shared commerce runtime, store context, money primitives, state machine runner, event naming, and extension registry. No persistence, APIs, or domain modules.",
+  "providers": [
+    "Modules\\Commerce\\Providers\\CommerceServiceProvider"
+  ],
+  "dependencies": [
+    "core"
+  ],
+  "permissions": [],
+  "routes": {},
+  "migrations_path": null
+}
