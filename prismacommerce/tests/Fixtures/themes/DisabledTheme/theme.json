@@ -1,0 +1,8 @@
+{
+  "name": "Disabled Theme",
+  "slug": "disabled-theme",
+  "version": "1.0.0",
+  "status": "disabled",
+  "trust_level": "community",
+  "requires": { "prisma-commerce": ">=1.0.0" }
+}

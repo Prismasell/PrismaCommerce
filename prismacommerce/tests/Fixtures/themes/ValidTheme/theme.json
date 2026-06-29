@@ -1,0 +1,14 @@
+{
+  "name": "Valid Theme",
+  "slug": "valid-theme",
+  "version": "1.0.0",
+  "author": "Prisma Commerce",
+  "description": "A valid storefront theme fixture.",
+  "status": "available",
+  "trust_level": "official",
+  "capabilities": ["sections", "layouts", "assets"],
+  "supports": ["products", "cart", "checkout"],
+  "requires": { "prisma-commerce": ">=1.0.0" },
+  "layouts": ["default"],
+  "sections": ["header", "footer"]
+}

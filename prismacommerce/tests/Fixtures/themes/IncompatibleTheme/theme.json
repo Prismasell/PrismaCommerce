@@ -1,0 +1,8 @@
+{
+  "name": "Incompatible Theme",
+  "slug": "incompatible-theme",
+  "version": "1.0.0",
+  "status": "available",
+  "trust_level": "community",
+  "requires": { "prisma-commerce": ">=2.0.0" }
+}

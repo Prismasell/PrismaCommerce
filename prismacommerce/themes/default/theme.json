@@ -1,0 +1,14 @@
+{
+  "name": "Default",
+  "slug": "default",
+  "version": "1.0.0",
+  "author": "Prisma Commerce",
+  "description": "Default storefront theme for Prisma Commerce.",
+  "status": "available",
+  "trust_level": "official",
+  "capabilities": ["sections", "layouts", "assets", "components"],
+  "supports": ["products", "cart", "checkout", "blog", "pages"],
+  "requires": { "prisma-commerce": ">=1.0.0" },
+  "layouts": ["app"],
+  "sections": ["header", "footer"]
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Theme",
+  "slug": "theme",
+  "version": "0.1.0",
+  "layer": "extension",
+  "enabled": true,
+  "description": "Theme foundation: discovery, manifest validation, trust and capability model, preview/activation, and safe rendering fallback for storefront themes.",
+  "providers": [
+    "Modules\\Theme\\Providers\\ThemeServiceProvider"
+  ],
+  "dependencies": [
+    "core",
+    "settings"
+  ],
+  "permissions": [
+    "themes.view",
+    "themes.manage"
+  ],
+  "routes": {},
+  "migrations_path": null
+}

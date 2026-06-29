@@ -1,0 +1,9 @@
+{
+  "name": "Alt Theme",
+  "slug": "alt-theme",
+  "version": "1.0.0",
+  "status": "available",
+  "trust_level": "verified",
+  "capabilities": ["sections", "layouts"],
+  "requires": { "prisma-commerce": ">=1.0.0" }
+}

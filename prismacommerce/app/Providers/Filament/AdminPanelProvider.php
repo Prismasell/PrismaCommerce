@@ -38,6 +38,7 @@ class AdminPanelProvider extends PanelProvider
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')
             ->discoverPages(in: base_path('modules/Settings/Filament/Pages'), for: 'Modules\Settings\Filament\Pages')
             ->discoverPages(in: base_path('modules/Plugin/Filament/Pages'), for: 'Modules\Plugin\Filament\Pages')
+            ->discoverPages(in: base_path('modules/Theme/Filament/Pages'), for: 'Modules\Theme\Filament\Pages')
             ->pages([
                 Dashboard::class,
             ])

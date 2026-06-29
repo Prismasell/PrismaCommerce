@@ -1,0 +1,9 @@
+{
+  "name": "Forbidden Theme",
+  "slug": "forbidden-theme",
+  "version": "1.0.0",
+  "status": "available",
+  "trust_level": "community",
+  "capabilities": ["api", "permissions"],
+  "requires": { "prisma-commerce": ">=1.0.0" }
+}
