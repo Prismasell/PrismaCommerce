@@ -25,7 +25,9 @@ class CommerceModuleManifestTest extends TestCase
 
     public function test_commerce_module_adds_no_persistence_routes_or_filament(): void
     {
-        $this->assertDirectoryDoesNotExist(base_path('modules/Commerce/Database'));
+        // M1B-02 adds Database/ for migration-standard macros, but no actual
+        // migrations (persistence), routes, or Filament resources.
+        $this->assertDirectoryDoesNotExist(base_path('modules/Commerce/Database/Migrations'));
         $this->assertDirectoryDoesNotExist(base_path('modules/Commerce/Routes'));
         $this->assertDirectoryDoesNotExist(base_path('modules/Commerce/Filament'));
     }

@@ -1,4 +1,4 @@
-# Commerce Kernel (M1B-01)
+# Commerce Kernel (M1B-01 / M1B-02)
 
 ## Goal
 
@@ -6,6 +6,20 @@ The Commerce Kernel is the shared runtime for every commerce module. It provides
 money primitives, a state machine runner, store context, event-naming helpers,
 and an extension registry — **with no persistence, APIs, Filament resources, or
 domain modules**. It is the foundation the rest of M1B builds on.
+
+## Database Foundation (M1B-02)
+
+Reusable database **standards and contracts** — no tables are created; each
+module owns its tables and adopts these:
+
+- `Support\PublicId` + `Concerns\HasPublicId` — public identifiers separate from
+  internal surrogate keys (auto-generated, used as the route key).
+- `Database\MigrationMacros` — Blueprint macros `$table->publicId()`,
+  `$table->storeId()` (multi-store-ready), `$table->money('total')` (minor-unit
+  integer + ISO 4217 currency).
+- `Support\Snapshot` + `Contracts\SnapshotableContract` — immutable snapshots.
+- `Data\AuditEntry` + `Contracts\AuditableContract` / `AuditRecorderContract`.
+- `Data\IdempotencyRecord` + `Contracts\IdempotencyStoreContract` (actor+key).
 
 ## Architecture
 
