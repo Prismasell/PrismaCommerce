@@ -1,4 +1,19 @@
-# Commerce Kernel (M1B-01 / M1B-02)
+# Commerce Kernel (M1B-01 / M1B-02 / M1B-03)
+
+## Commerce Contracts (M1B-03)
+
+Platform-level commerce **interfaces and shared value objects** (no
+implementations). Contracts use public ids + value objects, never Eloquent
+models, so they stay stable as modules implement them.
+
+- Value objects (`Support/`): `Address`, `Sku`, `OrderNumber`, `Weight`,
+  `Dimensions`, `TaxAmount`, `PriceResult`, `PaymentResult`, `ShippingQuote`.
+- Contracts (`Contracts/`): `ProductCatalogContract`, `PricingContract`,
+  `InventoryContract`, `CartContract`, `CheckoutContract`, `OrderContract`,
+  `PaymentGatewayContract`, `ShippingProviderContract`, `TaxProviderContract`,
+  `DiscountContract`, `WebhookPublisherContract`. (`SettingsContract` =
+  M1A-07 `SettingsRepositoryContract`; webhooks build on M1A-08.)
+
 
 ## Goal
 
