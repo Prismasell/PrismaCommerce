@@ -9,7 +9,8 @@
     "Modules\\Store\\Providers\\StoreServiceProvider"
   ],
   "dependencies": [
-    "commerce"
+    "commerce",
+    "api"
   ],
   "permissions": [
     "stores.view",

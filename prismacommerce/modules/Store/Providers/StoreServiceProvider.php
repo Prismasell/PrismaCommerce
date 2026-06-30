@@ -2,6 +2,7 @@
 
 namespace Modules\Store\Providers;
 
+use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
 use Modules\Commerce\Contracts\StoreContextContract;
 use Modules\Store\Services\StoreContext;
@@ -19,5 +20,12 @@ class StoreServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->loadMigrationsFrom(__DIR__.'/../Database/Migrations');
+
+        // Store API endpoints under the shared /api/v1 group (api middleware
+        // applies the standard envelope and JSON handling).
+        Route::middleware('api')
+            ->prefix('api/v1')
+            ->name('api.v1.')
+            ->group(__DIR__.'/../Routes/v1.php');
     }
 }
