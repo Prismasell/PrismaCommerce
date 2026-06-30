@@ -2,9 +2,12 @@
 
 namespace Modules\Store\Providers;
 
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
 use Modules\Commerce\Contracts\StoreContextContract;
+use Modules\Store\Models\Store;
+use Modules\Store\Policies\StorePolicy;
 use Modules\Store\Services\StoreContext;
 
 class StoreServiceProvider extends ServiceProvider
@@ -20,6 +23,8 @@ class StoreServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->loadMigrationsFrom(__DIR__.'/../Database/Migrations');
+
+        Gate::policy(Store::class, StorePolicy::class);
 
         // Store API endpoints under the shared /api/v1 group (api middleware
         // applies the standard envelope and JSON handling).

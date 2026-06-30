@@ -35,6 +35,7 @@ class AdminPanelProvider extends PanelProvider
             // Prisma module-owned Filament resources (M1A-06+).
             ->discoverResources(in: base_path('modules/Permission/Filament/Resources'), for: 'Modules\Permission\Filament\Resources')
             ->discoverResources(in: base_path('modules/User/Filament/Resources'), for: 'Modules\User\Filament\Resources')
+            ->discoverResources(in: base_path('modules/Store/Filament/Resources'), for: 'Modules\Store\Filament\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')
             ->discoverPages(in: base_path('modules/Settings/Filament/Pages'), for: 'Modules\Settings\Filament\Pages')
             ->discoverPages(in: base_path('modules/Plugin/Filament/Pages'), for: 'Modules\Plugin\Filament\Pages')
