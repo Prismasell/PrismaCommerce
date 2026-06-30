@@ -1,0 +1,17 @@
+{
+  "name": "Currency",
+  "slug": "currency",
+  "version": "0.1.0",
+  "layer": "commerce",
+  "enabled": true,
+  "description": "Currency foundation: currency definitions, minor-unit rules, money formatting contracts, and store currency resolution.",
+  "providers": [
+    "Modules\\Currency\\Providers\\CurrencyServiceProvider"
+  ],
+  "dependencies": [
+    "commerce"
+  ],
+  "permissions": [],
+  "routes": {},
+  "migrations_path": null
+}
