@@ -1,0 +1,20 @@
+{
+  "name": "Store",
+  "slug": "store",
+  "version": "0.1.0",
+  "layer": "commerce",
+  "enabled": true,
+  "description": "Store foundation: store model/context, default store, store-aware configuration, and admin/API baseline.",
+  "providers": [
+    "Modules\\Store\\Providers\\StoreServiceProvider"
+  ],
+  "dependencies": [
+    "commerce"
+  ],
+  "permissions": [
+    "stores.view",
+    "stores.manage"
+  ],
+  "routes": {},
+  "migrations_path": "Database/Migrations"
+}
