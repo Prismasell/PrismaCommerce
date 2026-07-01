@@ -1,0 +1,17 @@
+{
+  "name": "Tax",
+  "slug": "tax",
+  "version": "0.1.0",
+  "layer": "commerce",
+  "enabled": true,
+  "description": "Tax foundation: tax zones and rates, tax classes, and the tax calculation service implementing the TaxProviderContract, with tax snapshots and a swappable extension point.",
+  "providers": [
+    "Modules\\Tax\\Providers\\TaxServiceProvider"
+  ],
+  "dependencies": [
+    "commerce"
+  ],
+  "permissions": [],
+  "routes": {},
+  "migrations_path": "Database/Migrations"
+}
