@@ -2,7 +2,12 @@
 
 namespace Modules\Catalog\Providers;
 
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
+use Modules\Catalog\Models\Brand;
+use Modules\Catalog\Models\Category;
+use Modules\Catalog\Policies\BrandPolicy;
+use Modules\Catalog\Policies\CategoryPolicy;
 use Modules\Catalog\Services\CatalogService;
 use Modules\Commerce\Contracts\ProductCatalogContract;
 
@@ -18,5 +23,8 @@ class CatalogServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->loadMigrationsFrom(__DIR__.'/../Database/Migrations');
+
+        Gate::policy(Category::class, CategoryPolicy::class);
+        Gate::policy(Brand::class, BrandPolicy::class);
     }
 }
