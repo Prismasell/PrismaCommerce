@@ -57,7 +57,7 @@ class ProductCatalogService implements ProductCatalogContract
     /**
      * @return array<string, mixed>
      */
-    private function toReadModel(Product $product): array
+    protected function toReadModel(Product $product): array
     {
         $price = $this->prices->resolve('product', $product->public_id);
 
