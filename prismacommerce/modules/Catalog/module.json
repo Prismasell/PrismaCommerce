@@ -1,0 +1,23 @@
+{
+  "name": "Catalog",
+  "slug": "catalog",
+  "version": "0.1.0",
+  "layer": "commerce",
+  "enabled": true,
+  "description": "Category and brand foundation: category trees, brands, product assignment, and catalog listing/filter contracts.",
+  "providers": [
+    "Modules\\Catalog\\Providers\\CatalogServiceProvider"
+  ],
+  "dependencies": [
+    "commerce",
+    "product"
+  ],
+  "permissions": [
+    "categories.view",
+    "categories.manage",
+    "brands.view",
+    "brands.manage"
+  ],
+  "routes": {},
+  "migrations_path": "Database/Migrations"
+}
