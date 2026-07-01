@@ -1,0 +1,25 @@
+{
+  "name": "Variant",
+  "slug": "variant",
+  "version": "0.1.0",
+  "layer": "commerce",
+  "enabled": true,
+  "description": "Attributes and variants: attribute definitions, options, product variants with SKUs, and the variant read contract.",
+  "providers": [
+    "Modules\\Variant\\Providers\\VariantServiceProvider"
+  ],
+  "dependencies": [
+    "commerce",
+    "product",
+    "pricing",
+    "catalog"
+  ],
+  "permissions": [
+    "attributes.view",
+    "attributes.manage",
+    "variants.view",
+    "variants.manage"
+  ],
+  "routes": {},
+  "migrations_path": "Database/Migrations"
+}
