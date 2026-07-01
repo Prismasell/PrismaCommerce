@@ -1,0 +1,18 @@
+{
+  "name": "Pricing",
+  "slug": "pricing",
+  "version": "0.1.0",
+  "layer": "commerce",
+  "enabled": true,
+  "description": "Pricing foundation: price lists, price records, compare-at price, sale windows, and the price resolution service implementing the PricingContract.",
+  "providers": [
+    "Modules\\Pricing\\Providers\\PricingServiceProvider"
+  ],
+  "dependencies": [
+    "commerce",
+    "currency"
+  ],
+  "permissions": [],
+  "routes": {},
+  "migrations_path": "Database/Migrations"
+}
