@@ -15,6 +15,7 @@ final readonly class PriceResult
         public Money $final,
         public ?Money $sale = null,
         public bool $taxInclusive = false,
+        public ?Money $compareAt = null,
     ) {}
 
     public function onSale(): bool
@@ -31,6 +32,7 @@ final readonly class PriceResult
             'base_minor' => $this->base->minorUnits,
             'final_minor' => $this->final->minorUnits,
             'sale_minor' => $this->sale?->minorUnits,
+            'compare_at_minor' => $this->compareAt?->minorUnits,
             'currency' => $this->final->currency,
             'tax_inclusive' => $this->taxInclusive,
             'on_sale' => $this->onSale(),
