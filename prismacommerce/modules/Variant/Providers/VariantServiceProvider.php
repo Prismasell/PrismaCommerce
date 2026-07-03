@@ -2,8 +2,13 @@
 
 namespace Modules\Variant\Providers;
 
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 use Modules\Commerce\Contracts\ProductCatalogContract;
+use Modules\Variant\Models\Attribute;
+use Modules\Variant\Models\ProductVariant;
+use Modules\Variant\Policies\AttributePolicy;
+use Modules\Variant\Policies\VariantPolicy;
 use Modules\Variant\Services\VariantCatalogService;
 
 class VariantServiceProvider extends ServiceProvider
@@ -18,5 +23,8 @@ class VariantServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->loadMigrationsFrom(__DIR__.'/../Database/Migrations');
+
+        Gate::policy(Attribute::class, AttributePolicy::class);
+        Gate::policy(ProductVariant::class, VariantPolicy::class);
     }
 }

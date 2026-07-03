@@ -38,6 +38,7 @@ class AdminPanelProvider extends PanelProvider
             ->discoverResources(in: base_path('modules/Store/Filament/Resources'), for: 'Modules\Store\Filament\Resources')
             ->discoverResources(in: base_path('modules/Product/Filament/Resources'), for: 'Modules\Product\Filament\Resources')
             ->discoverResources(in: base_path('modules/Catalog/Filament/Resources'), for: 'Modules\Catalog\Filament\Resources')
+            ->discoverResources(in: base_path('modules/Variant/Filament/Resources'), for: 'Modules\Variant\Filament\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')
             ->discoverPages(in: base_path('modules/Settings/Filament/Pages'), for: 'Modules\Settings\Filament\Pages')
             ->discoverPages(in: base_path('modules/Plugin/Filament/Pages'), for: 'Modules\Plugin\Filament\Pages')
