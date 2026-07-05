@@ -1,0 +1,18 @@
+{
+  "name": "Order",
+  "slug": "order",
+  "version": "0.1.0",
+  "layer": "commerce",
+  "enabled": true,
+  "description": "Order foundation: the order aggregate, human-friendly order numbers, order items, immutable order/line snapshots, and the order state machine with append-only status history. Implements the kernel OrderContract.",
+  "providers": [
+    "Modules\\Order\\Providers\\OrderServiceProvider"
+  ],
+  "dependencies": [
+    "commerce",
+    "cart"
+  ],
+  "permissions": [],
+  "routes": {},
+  "migrations_path": "Database/Migrations"
+}
