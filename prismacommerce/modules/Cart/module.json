@@ -1,0 +1,24 @@
+{
+  "name": "Cart",
+  "slug": "cart",
+  "version": "0.1.0",
+  "layer": "commerce",
+  "enabled": true,
+  "description": "Cart foundation: headless guest/customer carts, cart lines, pricing/tax snapshots via the kernel contracts, and idempotent API mutations. Implements the kernel CartContract.",
+  "providers": [
+    "Modules\\Cart\\Providers\\CartServiceProvider"
+  ],
+  "dependencies": [
+    "commerce",
+    "api",
+    "pricing",
+    "tax",
+    "inventory",
+    "variant"
+  ],
+  "permissions": [],
+  "routes": {
+    "v1": "Routes/v1.php"
+  },
+  "migrations_path": "Database/Migrations"
+}
