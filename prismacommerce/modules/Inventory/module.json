@@ -1,0 +1,18 @@
+{
+  "name": "Inventory",
+  "slug": "inventory",
+  "version": "0.1.0",
+  "layer": "commerce",
+  "enabled": true,
+  "description": "Inventory foundation: per-SKU stock records, an append-only stock movement ledger, the reservation flow that prevents overselling, and low-stock events. Implements the kernel InventoryContract.",
+  "providers": [
+    "Modules\\Inventory\\Providers\\InventoryServiceProvider"
+  ],
+  "dependencies": [
+    "commerce",
+    "variant"
+  ],
+  "permissions": [],
+  "routes": {},
+  "migrations_path": "Database/Migrations"
+}
