@@ -16,6 +16,12 @@ interface InventoryContract
     public function availableQuantity(Sku $sku): int;
 
     /**
+     * Whether the SKU has a stock record. Untracked SKUs are always sellable and
+     * are not reserved during checkout.
+     */
+    public function isTracked(Sku $sku): bool;
+
+    /**
      * Reserve stock and return the reservation's public id.
      */
     public function reserve(Sku $sku, int $quantity, string $reference): string;

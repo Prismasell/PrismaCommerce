@@ -33,6 +33,11 @@ class InventoryService implements InventoryContract
         return StockItem::query()->where('sku', (string) $sku)->first()?->available() ?? 0;
     }
 
+    public function isTracked(Sku $sku): bool
+    {
+        return StockItem::query()->where('sku', (string) $sku)->exists();
+    }
+
     public function reserve(Sku $sku, int $quantity, string $reference): string
     {
         $this->assertPositive($quantity);

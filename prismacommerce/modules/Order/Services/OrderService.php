@@ -55,17 +55,34 @@ class OrderService implements OrderContract
 
         $actor = (string) ($context['actor'] ?? 'system');
 
-        $order = DB::transaction(function () use ($priced, $reference, $actor): Order {
+        // Checkout (M1B-15) supplies shipping/payment context; shipping is added
+        // to the grand total and both are captured in the immutable snapshot.
+        $shippingMinor = (int) ($context['shipping_amount_minor'] ?? 0);
+        $grandTotal = (int) $priced['totals']['grand_total_minor'] + $shippingMinor;
+        $paymentStatus = (string) ($context['payment_status'] ?? 'pending');
+
+        $snapshotData = $priced;
+        $snapshotData['shipping'] = $context['shipping'] ?? [
+            'amount_minor' => $shippingMinor,
+            'currency' => $priced['currency'],
+        ];
+
+        if (isset($context['payment'])) {
+            $snapshotData['payment'] = $context['payment'];
+        }
+
+        $order = DB::transaction(function () use ($priced, $reference, $actor, $grandTotal, $paymentStatus, $snapshotData): Order {
             $order = Order::query()->create([
                 'order_number' => $this->numbers->next(),
                 'source_reference' => $reference,
                 'customer_id' => $priced['customer_id'],
                 'currency' => $priced['currency'],
                 'status' => OrderStatus::Pending,
+                'payment_status' => $paymentStatus,
                 'subtotal_minor' => $priced['totals']['subtotal_minor'],
                 'tax_minor' => $priced['totals']['tax_minor'],
-                'grand_total_minor' => $priced['totals']['grand_total_minor'],
-                'snapshot' => Snapshot::capture($priced)->toArray(),
+                'grand_total_minor' => $grandTotal,
+                'snapshot' => Snapshot::capture($snapshotData)->toArray(),
                 'placed_at' => now(),
             ]);
 
@@ -99,6 +116,15 @@ class OrderService implements OrderContract
         $order = Order::query()->with('items')->where('public_id', $orderId)->first();
 
         return $order === null ? null : $this->toReadModel($order);
+    }
+
+    /**
+     * The public id of the order previously placed under this idempotency
+     * reference, or null. Lets checkout short-circuit duplicate submits.
+     */
+    public function orderIdForReference(string $reference): ?string
+    {
+        return Order::query()->where('source_reference', $reference)->value('public_id');
     }
 
     public function transition(string $orderId, string $toState): string
