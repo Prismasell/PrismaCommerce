@@ -3,6 +3,7 @@
 namespace Modules\Variant\Providers;
 
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
 use Modules\Commerce\Contracts\ProductCatalogContract;
 use Modules\Variant\Models\Attribute;
@@ -26,5 +27,10 @@ class VariantServiceProvider extends ServiceProvider
 
         Gate::policy(Attribute::class, AttributePolicy::class);
         Gate::policy(ProductVariant::class, VariantPolicy::class);
+
+        Route::middleware('api')
+            ->prefix('api/v1')
+            ->name('api.v1.')
+            ->group(__DIR__.'/../Routes/v1.php');
     }
 }
