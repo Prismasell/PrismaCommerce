@@ -1,0 +1,17 @@
+{
+  "name": "Payment",
+  "slug": "payment",
+  "version": "0.1.0",
+  "layer": "commerce",
+  "enabled": true,
+  "description": "Payment gateway contracts and the gateway registry: normalized payment/refund states, a plugin-registration extension point (payment.gateways), and a built-in manual/offline gateway. Real provider gateways are plugins.",
+  "providers": [
+    "Modules\\Payment\\Providers\\PaymentServiceProvider"
+  ],
+  "dependencies": [
+    "commerce"
+  ],
+  "permissions": [],
+  "routes": {},
+  "migrations_path": "Database/Migrations"
+}
