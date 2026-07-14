@@ -5,6 +5,7 @@ namespace Modules\Search\Providers;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
 use Modules\Commerce\Contracts\SearchIndexContract;
+use Modules\Search\Console\SearchReindexCommand;
 use Modules\Search\Services\DatabaseSearchIndex;
 
 class SearchServiceProvider extends ServiceProvider
@@ -18,6 +19,10 @@ class SearchServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->loadMigrationsFrom(__DIR__.'/../Database/Migrations');
+
+        if ($this->app->runningInConsole()) {
+            $this->commands([SearchReindexCommand::class]);
+        }
 
         Route::middleware('api')
             ->prefix('api/v1')
