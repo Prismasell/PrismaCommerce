@@ -3,6 +3,7 @@
 namespace Modules\Catalog\Providers;
 
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
 use Modules\Catalog\Models\Brand;
 use Modules\Catalog\Models\Category;
@@ -26,5 +27,10 @@ class CatalogServiceProvider extends ServiceProvider
 
         Gate::policy(Category::class, CategoryPolicy::class);
         Gate::policy(Brand::class, BrandPolicy::class);
+
+        Route::middleware('api')
+            ->prefix('api/v1')
+            ->name('api.v1.')
+            ->group(__DIR__.'/../Routes/v1.php');
     }
 }
