@@ -1,0 +1,25 @@
+{
+  "name": "Checkout",
+  "slug": "checkout",
+  "version": "0.1.0",
+  "layer": "commerce",
+  "enabled": true,
+  "description": "Checkout foundation: orchestrates cart to order using the inventory, tax, payment, and shipping contracts. Validates the cart, reserves stock before order creation, takes payment, and places the order idempotently. Implements the kernel CheckoutContract.",
+  "providers": [
+    "Modules\\Checkout\\Providers\\CheckoutServiceProvider"
+  ],
+  "dependencies": [
+    "commerce",
+    "cart",
+    "order",
+    "inventory",
+    "tax",
+    "payment",
+    "shipping"
+  ],
+  "permissions": [],
+  "routes": {
+    "v1": "Routes/v1.php"
+  },
+  "migrations_path": "Database/Migrations"
+}
