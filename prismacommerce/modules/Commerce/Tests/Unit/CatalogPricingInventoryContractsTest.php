@@ -72,6 +72,11 @@ class CatalogPricingInventoryContractsTest extends TestCase
                 return 10;
             }
 
+            public function isTracked(Sku $sku): bool
+            {
+                return true;
+            }
+
             public function reserve(Sku $sku, int $quantity, string $reference): string
             {
                 return 'res_1';
