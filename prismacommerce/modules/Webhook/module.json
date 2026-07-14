@@ -1,0 +1,19 @@
+{
+  "name": "Webhook",
+  "slug": "webhook",
+  "version": "0.1.0",
+  "layer": "commerce",
+  "enabled": true,
+  "description": "Commerce webhooks: event subscriptions, HMAC-signed delivery, delivery logs, and retries with backoff. Publishes versioned commerce events to external subscribers. Implements the kernel WebhookPublisherContract.",
+  "providers": [
+    "Modules\\Webhook\\Providers\\WebhookServiceProvider"
+  ],
+  "dependencies": [
+    "commerce",
+    "api",
+    "order"
+  ],
+  "permissions": [],
+  "routes": {},
+  "migrations_path": "Database/Migrations"
+}
