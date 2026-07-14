@@ -1,0 +1,17 @@
+{
+  "name": "Shipping",
+  "slug": "shipping",
+  "version": "0.1.0",
+  "layer": "commerce",
+  "enabled": true,
+  "description": "Shipping method/rate contracts and the provider registry: normalized shipment/fulfillment states, a plugin-registration extension point (shipping.providers), rate aggregation, and a built-in flat-rate provider. Real carrier integrations are plugins.",
+  "providers": [
+    "Modules\\Shipping\\Providers\\ShippingServiceProvider"
+  ],
+  "dependencies": [
+    "commerce"
+  ],
+  "permissions": [],
+  "routes": {},
+  "migrations_path": "Database/Migrations"
+}
