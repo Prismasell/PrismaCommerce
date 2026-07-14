@@ -1,0 +1,20 @@
+{
+  "name": "Search",
+  "slug": "search",
+  "version": "0.1.0",
+  "layer": "commerce",
+  "description": "Search / read model foundation: the engine-agnostic search index contract, a dependency-free database driver, storefront-safe catalog projections, a catalog indexer, and a storefront search API.",
+  "enabled": true,
+  "providers": [
+    "Modules\\Search\\Providers\\SearchServiceProvider"
+  ],
+  "dependencies": [
+    "commerce",
+    "product"
+  ],
+  "permissions": [],
+  "routes": {
+    "v1": "Routes/v1.php"
+  },
+  "migrations_path": "Database/Migrations"
+}
